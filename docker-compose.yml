@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: movemate-postgres
+    environment:
+      POSTGRES_DB: movemate
+      POSTGRES_USER: movemate
+      POSTGRES_PASSWORD: movemate_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
