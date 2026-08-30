@@ -1,17 +1,17 @@
 # Project Name
-
+Subscription and spending leak detector
 ## Overview
 
-Short description of the product.
+basically detects price increases over timme and flags likely-unused subscriptions based on frequency patterns
 
 ## Problem
 
-What problem are we trying to solve?
+help stop people lose money through recurring spending and informing them how much it is quietly draining them
 
 ## Team
 
-Person 1
-Person 2
+Dhruv Vineeeth
+Krishna Ramesh
 
 ## Tech Stack
 
