@@ -93,7 +93,7 @@ function Home() {
 
     <div className="subscription-action">
       <strong>₹1,675/mo</strong>
-      <button>Investigate</button>
+      <button>Review</button>
     </div>
   </div>
 
