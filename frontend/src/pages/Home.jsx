@@ -55,64 +55,6 @@ function Home() {
   </div>
 </section>
 
-      <section className="leaks">
-  <div className="section-heading">
-    <div>
-      <p className="section-label">ACTION REQUIRED</p>
-      <h2>Potential spending leaks</h2>
-    </div>
-
-    <span className="leak-count">3 to review</span>
-  </div>
-
-  <div className="subscription">
-    <div className="subscription-info">
-      <div className="subscription-title">
-        <h3>Netflix</h3>
-        <span className="status-badge">Potentially unused</span>
-      </div>
-
-      <p>Recurring monthly payment · No recent spending activity detected</p>
-    </div>
-
-    <div className="subscription-action">
-      <strong>₹649/mo</strong>
-      <button>Review</button>
-    </div>
-  </div>
-
-  <div className="subscription">
-    <div className="subscription-info">
-      <div className="subscription-title">
-        <h3>Adobe</h3>
-        <span className="status-badge">Price increased</span>
-      </div>
-
-      <p>Your recurring charge increased from ₹1,349 to ₹1,675</p>
-    </div>
-
-    <div className="subscription-action">
-      <strong>₹1,675/mo</strong>
-      <button>Review</button>
-    </div>
-  </div>
-
-  <div className="subscription">
-    <div className="subscription-info">
-      <div className="subscription-title">
-        <h3>Notion</h3>
-        <span className="status-badge">Review</span>
-      </div>
-
-      <p>Recurring payment detected · Consider whether you still need it</p>
-    </div>
-
-    <div className="subscription-action">
-      <strong>₹300/mo</strong>
-      <button>Review</button>
-    </div>
-  </div>
-</section>
     </main>
   );
 }
