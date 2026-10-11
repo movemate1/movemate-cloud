@@ -1,0 +1,5979 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "synthetic-inr-20260101-20260630-seed42-n300",
+  "provenance": {
+    "synthetic": true,
+    "fictional_account_id": "ACCOUNT_SYNTHETIC_001",
+    "observation_start": "2026-01-01",
+    "observation_end": "2026-06-30",
+    "seed": 42,
+    "target_transaction_count": 300,
+    "actual_transaction_count": 300,
+    "deliberate_transaction_count": 77,
+    "scenario_counts": {
+      "A": 6,
+      "B": 6,
+      "BACKGROUND": 223,
+      "C": 6,
+      "D": 1,
+      "E": 26,
+      "F": 6,
+      "G": 6,
+      "H": 7,
+      "I": 7,
+      "J": 4,
+      "K": 1,
+      "L": 1
+    },
+    "generator": "generate_transactions.py",
+    "generator_version": "1.1.0",
+    "external_apis": false,
+    "real_banking_data": false
+  },
+  "evaluation_policy": {
+    "currency": "INR",
+    "money_representation": "integer paise internally and in JSON amount_paise fields; CSV and JSON amount_inr strings have two decimal places",
+    "money_rounding": "none required: all amounts are generated in integer paise",
+    "percentage_rounding": "Decimal ROUND_HALF_UP to two decimal places",
+    "posted_totals_rule": "posted debit magnitudes minus posted credit magnitudes; failed and pending excluded; own transaction date determines month",
+    "subscription_totals_rule": "separate totals over known subscription labels; includes both FitOrbit May posted debits",
+    "background_rule": "one transaction per unique fictional canonical merchant; no additional merchant recurring groups",
+    "uncertainty_policy": "overlaps and duplicate charges are review candidates; TaskPebble has insufficient history; LearnLoom subscription status is unconfirmed",
+    "not_established_by_transactions": [
+      "usage",
+      "cancellation",
+      "account ownership",
+      "reason for a price increase",
+      "whether an overlapping service is unnecessary",
+      "whether a duplicate charge is an error"
+    ],
+    "accuracy_claim": "Synthetic scenario coverage does not establish real-world accuracy."
+  },
+  "canonical_merchants": [
+    {
+      "merchant_id": "MER0001",
+      "canonical_name": "StreamNest",
+      "category": "video_streaming",
+      "aliases": [
+        "STREAMNEST"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0002",
+      "canonical_name": "NoteHarbor",
+      "category": "notes",
+      "aliases": [
+        "NOTEHARBOR",
+        "NOTEHARBOR.APP",
+        "NOTEHARBOR IN 8X4F2"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0003",
+      "canonical_name": "CloudCrate",
+      "category": "cloud_storage",
+      "aliases": [
+        "CLOUDCRATE"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0004",
+      "canonical_name": "PixelForge Store",
+      "category": "retail",
+      "aliases": [
+        "PIXELFORGE STORE"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0005",
+      "canonical_name": "FreshBasket",
+      "category": "groceries",
+      "aliases": [
+        "FRESHBASKET"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0006",
+      "canonical_name": "Maple Court Housing",
+      "category": "housing",
+      "aliases": [
+        "MAPLE COURT HOUSING"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0007",
+      "canonical_name": "ViewBloom",
+      "category": "video_streaming",
+      "aliases": [
+        "VIEWBLOOM"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0008",
+      "canonical_name": "TuneTrail",
+      "category": "music_streaming",
+      "aliases": [
+        "TUNETRAIL"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0009",
+      "canonical_name": "FitOrbit",
+      "category": "fitness",
+      "aliases": [
+        "FITORBIT"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0010",
+      "canonical_name": "LearnLoom",
+      "category": "learning_purchase",
+      "aliases": [
+        "LEARNLOOM"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0011",
+      "canonical_name": "TaskPebble",
+      "category": "unknown",
+      "aliases": [
+        "TASKPEBBLE"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0012",
+      "canonical_name": "PendingCart",
+      "category": "retail",
+      "aliases": [
+        "PENDINGCART"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0013",
+      "canonical_name": "AmberVale Market 0001",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0001"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0014",
+      "canonical_name": "AmberVale Market 0002",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0002"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0015",
+      "canonical_name": "AmberVale Market 0003",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0003"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0016",
+      "canonical_name": "AmberVale Market 0004",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0004"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0017",
+      "canonical_name": "AmberVale Market 0005",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0005"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0018",
+      "canonical_name": "AmberVale Market 0006",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0006"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0019",
+      "canonical_name": "AmberVale Market 0007",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0007"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0020",
+      "canonical_name": "AmberVale Market 0008",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0008"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0021",
+      "canonical_name": "AmberVale Market 0009",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0009"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0022",
+      "canonical_name": "AmberVale Market 0010",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0010"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0023",
+      "canonical_name": "AmberVale Market 0011",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0011"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0024",
+      "canonical_name": "AmberVale Market 0012",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0012"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0025",
+      "canonical_name": "AmberVale Market 0013",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0013"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0026",
+      "canonical_name": "AmberVale Market 0014",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0014"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0027",
+      "canonical_name": "AmberVale Market 0015",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0015"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0028",
+      "canonical_name": "AmberVale Market 0016",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0016"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0029",
+      "canonical_name": "AmberVale Market 0017",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0017"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0030",
+      "canonical_name": "AmberVale Market 0018",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0018"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0031",
+      "canonical_name": "AmberVale Market 0019",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0019"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0032",
+      "canonical_name": "AmberVale Market 0020",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0020"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0033",
+      "canonical_name": "AmberVale Market 0021",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0021"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0034",
+      "canonical_name": "AmberVale Market 0022",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0022"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0035",
+      "canonical_name": "AmberVale Market 0023",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0023"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0036",
+      "canonical_name": "AmberVale Market 0024",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0024"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0037",
+      "canonical_name": "AmberVale Market 0025",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0025"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0038",
+      "canonical_name": "AmberVale Market 0026",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0026"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0039",
+      "canonical_name": "AmberVale Market 0027",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0027"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0040",
+      "canonical_name": "AmberVale Market 0028",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0028"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0041",
+      "canonical_name": "AmberVale Market 0029",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0029"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0042",
+      "canonical_name": "AmberVale Market 0030",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0030"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0043",
+      "canonical_name": "AmberVale Market 0031",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0031"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0044",
+      "canonical_name": "AmberVale Market 0032",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0032"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0045",
+      "canonical_name": "AmberVale Market 0033",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0033"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0046",
+      "canonical_name": "AmberVale Market 0034",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0034"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0047",
+      "canonical_name": "AmberVale Market 0035",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0035"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0048",
+      "canonical_name": "AmberVale Market 0036",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0036"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0049",
+      "canonical_name": "AmberVale Market 0037",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0037"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0050",
+      "canonical_name": "AmberVale Market 0038",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0038"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0051",
+      "canonical_name": "AmberVale Market 0039",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0039"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0052",
+      "canonical_name": "AmberVale Market 0040",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0040"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0053",
+      "canonical_name": "AmberVale Market 0041",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0041"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0054",
+      "canonical_name": "AmberVale Market 0042",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0042"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0055",
+      "canonical_name": "AmberVale Market 0043",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0043"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0056",
+      "canonical_name": "AmberVale Market 0044",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0044"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0057",
+      "canonical_name": "AmberVale Market 0045",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0045"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0058",
+      "canonical_name": "AmberVale Market 0046",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0046"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0059",
+      "canonical_name": "AmberVale Market 0047",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0047"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0060",
+      "canonical_name": "AmberVale Market 0048",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0048"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0061",
+      "canonical_name": "AmberVale Market 0049",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0049"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0062",
+      "canonical_name": "AmberVale Market 0050",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0050"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0063",
+      "canonical_name": "AmberVale Market 0051",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0051"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0064",
+      "canonical_name": "AmberVale Market 0052",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0052"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0065",
+      "canonical_name": "AmberVale Market 0053",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0053"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0066",
+      "canonical_name": "AmberVale Market 0054",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0054"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0067",
+      "canonical_name": "AmberVale Market 0055",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0055"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0068",
+      "canonical_name": "AmberVale Market 0056",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0056"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0069",
+      "canonical_name": "AmberVale Market 0057",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0057"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0070",
+      "canonical_name": "AmberVale Market 0058",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0058"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0071",
+      "canonical_name": "AmberVale Market 0059",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0059"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0072",
+      "canonical_name": "AmberVale Market 0060",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0060"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0073",
+      "canonical_name": "AmberVale Market 0061",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0061"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0074",
+      "canonical_name": "AmberVale Market 0062",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0062"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0075",
+      "canonical_name": "AmberVale Market 0063",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0063"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0076",
+      "canonical_name": "AmberVale Market 0064",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0064"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0077",
+      "canonical_name": "AmberVale Market 0065",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0065"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0078",
+      "canonical_name": "AmberVale Market 0066",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0066"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0079",
+      "canonical_name": "AmberVale Market 0067",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0067"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0080",
+      "canonical_name": "AmberVale Market 0068",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0068"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0081",
+      "canonical_name": "AmberVale Market 0069",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0069"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0082",
+      "canonical_name": "AmberVale Market 0070",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0070"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0083",
+      "canonical_name": "AmberVale Market 0071",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0071"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0084",
+      "canonical_name": "AmberVale Market 0072",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0072"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0085",
+      "canonical_name": "AmberVale Market 0073",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0073"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0086",
+      "canonical_name": "AmberVale Market 0074",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0074"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0087",
+      "canonical_name": "AmberVale Market 0075",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0075"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0088",
+      "canonical_name": "AmberVale Market 0076",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0076"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0089",
+      "canonical_name": "AmberVale Market 0077",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0077"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0090",
+      "canonical_name": "AmberVale Market 0078",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0078"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0091",
+      "canonical_name": "AmberVale Market 0079",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0079"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0092",
+      "canonical_name": "AmberVale Market 0080",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0080"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0093",
+      "canonical_name": "AmberVale Market 0081",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0081"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0094",
+      "canonical_name": "AmberVale Market 0082",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0082"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0095",
+      "canonical_name": "AmberVale Market 0083",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0083"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0096",
+      "canonical_name": "AmberVale Market 0084",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0084"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0097",
+      "canonical_name": "AmberVale Market 0085",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0085"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0098",
+      "canonical_name": "AmberVale Market 0086",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0086"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0099",
+      "canonical_name": "AmberVale Market 0087",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0087"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0100",
+      "canonical_name": "AmberVale Market 0088",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0088"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0101",
+      "canonical_name": "AmberVale Market 0089",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0089"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0102",
+      "canonical_name": "AmberVale Market 0090",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0090"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0103",
+      "canonical_name": "AmberVale Market 0091",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0091"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0104",
+      "canonical_name": "AmberVale Market 0092",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0092"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0105",
+      "canonical_name": "AmberVale Market 0093",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0093"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0106",
+      "canonical_name": "AmberVale Market 0094",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0094"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0107",
+      "canonical_name": "AmberVale Market 0095",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0095"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0108",
+      "canonical_name": "AmberVale Market 0096",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0096"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0109",
+      "canonical_name": "AmberVale Market 0097",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0097"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0110",
+      "canonical_name": "AmberVale Market 0098",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0098"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0111",
+      "canonical_name": "AmberVale Market 0099",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0099"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0112",
+      "canonical_name": "AmberVale Market 0100",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0100"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0113",
+      "canonical_name": "AmberVale Market 0101",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0101"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0114",
+      "canonical_name": "AmberVale Market 0102",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0102"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0115",
+      "canonical_name": "AmberVale Market 0103",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0103"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0116",
+      "canonical_name": "AmberVale Market 0104",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0104"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0117",
+      "canonical_name": "AmberVale Market 0105",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0105"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0118",
+      "canonical_name": "AmberVale Market 0106",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0106"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0119",
+      "canonical_name": "AmberVale Market 0107",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0107"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0120",
+      "canonical_name": "AmberVale Market 0108",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0108"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0121",
+      "canonical_name": "AmberVale Market 0109",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0109"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0122",
+      "canonical_name": "AmberVale Market 0110",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0110"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0123",
+      "canonical_name": "AmberVale Market 0111",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0111"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0124",
+      "canonical_name": "AmberVale Market 0112",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0112"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0125",
+      "canonical_name": "AmberVale Market 0113",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0113"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0126",
+      "canonical_name": "AmberVale Market 0114",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0114"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0127",
+      "canonical_name": "AmberVale Market 0115",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0115"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0128",
+      "canonical_name": "AmberVale Market 0116",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0116"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0129",
+      "canonical_name": "AmberVale Market 0117",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0117"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0130",
+      "canonical_name": "AmberVale Market 0118",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0118"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0131",
+      "canonical_name": "AmberVale Market 0119",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0119"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0132",
+      "canonical_name": "AmberVale Market 0120",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0120"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0133",
+      "canonical_name": "AmberVale Market 0121",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0121"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0134",
+      "canonical_name": "AmberVale Market 0122",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0122"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0135",
+      "canonical_name": "AmberVale Market 0123",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0123"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0136",
+      "canonical_name": "AmberVale Market 0124",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0124"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0137",
+      "canonical_name": "AmberVale Market 0125",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0125"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0138",
+      "canonical_name": "AmberVale Market 0126",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0126"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0139",
+      "canonical_name": "AmberVale Market 0127",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0127"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0140",
+      "canonical_name": "AmberVale Market 0128",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0128"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0141",
+      "canonical_name": "AmberVale Market 0129",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0129"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0142",
+      "canonical_name": "AmberVale Market 0130",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0130"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0143",
+      "canonical_name": "AmberVale Market 0131",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0131"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0144",
+      "canonical_name": "AmberVale Market 0132",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0132"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0145",
+      "canonical_name": "AmberVale Market 0133",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0133"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0146",
+      "canonical_name": "AmberVale Market 0134",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0134"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0147",
+      "canonical_name": "AmberVale Market 0135",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0135"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0148",
+      "canonical_name": "AmberVale Market 0136",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0136"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0149",
+      "canonical_name": "AmberVale Market 0137",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0137"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0150",
+      "canonical_name": "AmberVale Market 0138",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0138"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0151",
+      "canonical_name": "AmberVale Market 0139",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0139"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0152",
+      "canonical_name": "AmberVale Market 0140",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0140"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0153",
+      "canonical_name": "AmberVale Market 0141",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0141"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0154",
+      "canonical_name": "AmberVale Market 0142",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0142"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0155",
+      "canonical_name": "AmberVale Market 0143",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0143"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0156",
+      "canonical_name": "AmberVale Market 0144",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0144"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0157",
+      "canonical_name": "AmberVale Market 0145",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0145"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0158",
+      "canonical_name": "AmberVale Market 0146",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0146"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0159",
+      "canonical_name": "AmberVale Market 0147",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0147"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0160",
+      "canonical_name": "AmberVale Market 0148",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0148"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0161",
+      "canonical_name": "AmberVale Market 0149",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0149"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0162",
+      "canonical_name": "AmberVale Market 0150",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0150"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0163",
+      "canonical_name": "AmberVale Market 0151",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0151"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0164",
+      "canonical_name": "AmberVale Market 0152",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0152"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0165",
+      "canonical_name": "AmberVale Market 0153",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0153"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0166",
+      "canonical_name": "AmberVale Market 0154",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0154"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0167",
+      "canonical_name": "AmberVale Market 0155",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0155"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0168",
+      "canonical_name": "AmberVale Market 0156",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0156"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0169",
+      "canonical_name": "AmberVale Market 0157",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0157"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0170",
+      "canonical_name": "AmberVale Market 0158",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0158"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0171",
+      "canonical_name": "AmberVale Market 0159",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0159"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0172",
+      "canonical_name": "AmberVale Market 0160",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0160"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0173",
+      "canonical_name": "AmberVale Market 0161",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0161"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0174",
+      "canonical_name": "AmberVale Market 0162",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0162"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0175",
+      "canonical_name": "AmberVale Market 0163",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0163"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0176",
+      "canonical_name": "AmberVale Market 0164",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0164"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0177",
+      "canonical_name": "AmberVale Market 0165",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0165"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0178",
+      "canonical_name": "AmberVale Market 0166",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0166"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0179",
+      "canonical_name": "AmberVale Market 0167",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0167"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0180",
+      "canonical_name": "AmberVale Market 0168",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0168"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0181",
+      "canonical_name": "AmberVale Market 0169",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0169"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0182",
+      "canonical_name": "AmberVale Market 0170",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0170"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0183",
+      "canonical_name": "AmberVale Market 0171",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0171"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0184",
+      "canonical_name": "AmberVale Market 0172",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0172"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0185",
+      "canonical_name": "AmberVale Market 0173",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0173"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0186",
+      "canonical_name": "AmberVale Market 0174",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0174"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0187",
+      "canonical_name": "AmberVale Market 0175",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0175"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0188",
+      "canonical_name": "AmberVale Market 0176",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0176"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0189",
+      "canonical_name": "AmberVale Market 0177",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0177"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0190",
+      "canonical_name": "AmberVale Market 0178",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0178"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0191",
+      "canonical_name": "AmberVale Market 0179",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0179"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0192",
+      "canonical_name": "AmberVale Market 0180",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0180"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0193",
+      "canonical_name": "AmberVale Market 0181",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0181"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0194",
+      "canonical_name": "AmberVale Market 0182",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0182"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0195",
+      "canonical_name": "AmberVale Market 0183",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0183"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0196",
+      "canonical_name": "AmberVale Market 0184",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0184"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0197",
+      "canonical_name": "AmberVale Market 0185",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0185"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0198",
+      "canonical_name": "AmberVale Market 0186",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0186"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0199",
+      "canonical_name": "AmberVale Market 0187",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0187"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0200",
+      "canonical_name": "AmberVale Market 0188",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0188"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0201",
+      "canonical_name": "AmberVale Market 0189",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0189"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0202",
+      "canonical_name": "AmberVale Market 0190",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0190"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0203",
+      "canonical_name": "AmberVale Market 0191",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0191"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0204",
+      "canonical_name": "AmberVale Market 0192",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0192"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0205",
+      "canonical_name": "AmberVale Market 0193",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0193"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0206",
+      "canonical_name": "AmberVale Market 0194",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0194"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0207",
+      "canonical_name": "AmberVale Market 0195",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0195"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0208",
+      "canonical_name": "AmberVale Market 0196",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0196"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0209",
+      "canonical_name": "AmberVale Market 0197",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0197"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0210",
+      "canonical_name": "AmberVale Market 0198",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0198"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0211",
+      "canonical_name": "AmberVale Market 0199",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0199"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0212",
+      "canonical_name": "AmberVale Market 0200",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0200"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0213",
+      "canonical_name": "AmberVale Market 0201",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0201"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0214",
+      "canonical_name": "AmberVale Market 0202",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0202"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0215",
+      "canonical_name": "AmberVale Market 0203",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0203"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0216",
+      "canonical_name": "AmberVale Market 0204",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0204"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0217",
+      "canonical_name": "AmberVale Market 0205",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0205"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0218",
+      "canonical_name": "AmberVale Market 0206",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0206"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0219",
+      "canonical_name": "AmberVale Market 0207",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0207"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0220",
+      "canonical_name": "AmberVale Market 0208",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0208"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0221",
+      "canonical_name": "AmberVale Market 0209",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0209"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0222",
+      "canonical_name": "AmberVale Market 0210",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0210"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0223",
+      "canonical_name": "AmberVale Market 0211",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0211"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0224",
+      "canonical_name": "AmberVale Market 0212",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0212"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0225",
+      "canonical_name": "AmberVale Market 0213",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0213"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0226",
+      "canonical_name": "AmberVale Market 0214",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0214"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0227",
+      "canonical_name": "AmberVale Market 0215",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0215"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0228",
+      "canonical_name": "AmberVale Market 0216",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0216"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0229",
+      "canonical_name": "AmberVale Market 0217",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0217"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0230",
+      "canonical_name": "AmberVale Market 0218",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0218"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0231",
+      "canonical_name": "AmberVale Market 0219",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0219"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0232",
+      "canonical_name": "AmberVale Market 0220",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0220"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0233",
+      "canonical_name": "AmberVale Market 0221",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0221"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0234",
+      "canonical_name": "AmberVale Market 0222",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0222"
+      ],
+      "fictional": true
+    },
+    {
+      "merchant_id": "MER0235",
+      "canonical_name": "AmberVale Market 0223",
+      "category": "one_time_background_retail",
+      "aliases": [
+        "AMBERVALE MARKET 0223"
+      ],
+      "fictional": true
+    }
+  ],
+  "transaction_labels": [
+    {
+      "transaction_id": "TXN000019",
+      "merchant_id": "MER0006",
+      "scenario_id": "F",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_F",
+      "expected_findings": [
+        "recurring_housing_payment"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000273",
+      "merchant_id": "MER0208",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000046",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000096",
+      "merchant_id": "MER0031",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000169",
+      "merchant_id": "MER0104",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000107",
+      "merchant_id": "MER0042",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000130",
+      "merchant_id": "MER0065",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000270",
+      "merchant_id": "MER0205",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000001",
+      "merchant_id": "MER0001",
+      "scenario_id": "A",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_A",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000266",
+      "merchant_id": "MER0201",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000025",
+      "merchant_id": "MER0007",
+      "scenario_id": "G",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_G",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000094",
+      "merchant_id": "MER0029",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000185",
+      "merchant_id": "MER0120",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000247",
+      "merchant_id": "MER0182",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000166",
+      "merchant_id": "MER0101",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000233",
+      "merchant_id": "MER0168",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000297",
+      "merchant_id": "MER0232",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000200",
+      "merchant_id": "MER0135",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000007",
+      "merchant_id": "MER0002",
+      "scenario_id": "B",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_B",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000047",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000198",
+      "merchant_id": "MER0133",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000202",
+      "merchant_id": "MER0137",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000078",
+      "merchant_id": "MER0013",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000079",
+      "merchant_id": "MER0014",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000161",
+      "merchant_id": "MER0096",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000222",
+      "merchant_id": "MER0157",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000013",
+      "merchant_id": "MER0003",
+      "scenario_id": "C",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_C",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000115",
+      "merchant_id": "MER0050",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000153",
+      "merchant_id": "MER0088",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000239",
+      "merchant_id": "MER0174",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000048",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000091",
+      "merchant_id": "MER0026",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000277",
+      "merchant_id": "MER0212",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000031",
+      "merchant_id": "MER0008",
+      "scenario_id": "H",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_H",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000082",
+      "merchant_id": "MER0017",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000182",
+      "merchant_id": "MER0117",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000126",
+      "merchant_id": "MER0061",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000049",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000220",
+      "merchant_id": "MER0155",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000038",
+      "merchant_id": "MER0009",
+      "scenario_id": "I",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_I",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000122",
+      "merchant_id": "MER0057",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000137",
+      "merchant_id": "MER0072",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000195",
+      "merchant_id": "MER0130",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000213",
+      "merchant_id": "MER0148",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000111",
+      "merchant_id": "MER0046",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000146",
+      "merchant_id": "MER0081",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000223",
+      "merchant_id": "MER0158",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000232",
+      "merchant_id": "MER0167",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000050",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000171",
+      "merchant_id": "MER0106",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000269",
+      "merchant_id": "MER0204",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000020",
+      "merchant_id": "MER0006",
+      "scenario_id": "F",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_F",
+      "expected_findings": [
+        "recurring_housing_payment"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000184",
+      "merchant_id": "MER0119",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000160",
+      "merchant_id": "MER0095",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000155",
+      "merchant_id": "MER0090",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000188",
+      "merchant_id": "MER0123",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000002",
+      "merchant_id": "MER0001",
+      "scenario_id": "A",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_A",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000093",
+      "merchant_id": "MER0028",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000221",
+      "merchant_id": "MER0156",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000026",
+      "merchant_id": "MER0007",
+      "scenario_id": "G",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_G",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000051",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000072",
+      "merchant_id": "MER0010",
+      "scenario_id": "J",
+      "subscription_status": "unconfirmed",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "purchase_with_refund"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000255",
+      "merchant_id": "MER0190",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000008",
+      "merchant_id": "MER0002",
+      "scenario_id": "B",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_B",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000073",
+      "merchant_id": "MER0010",
+      "scenario_id": "J",
+      "subscription_status": "unconfirmed",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "refund"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000087",
+      "merchant_id": "MER0022",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000129",
+      "merchant_id": "MER0064",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000045",
+      "merchant_id": "MER0004",
+      "scenario_id": "D",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000089",
+      "merchant_id": "MER0024",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000052",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000250",
+      "merchant_id": "MER0185",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000014",
+      "merchant_id": "MER0003",
+      "scenario_id": "C",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_C",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000260",
+      "merchant_id": "MER0195",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000142",
+      "merchant_id": "MER0077",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000229",
+      "merchant_id": "MER0164",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000191",
+      "merchant_id": "MER0126",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000252",
+      "merchant_id": "MER0187",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000032",
+      "merchant_id": "MER0008",
+      "scenario_id": "H",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_H",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000053",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000215",
+      "merchant_id": "MER0150",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000238",
+      "merchant_id": "MER0173",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000242",
+      "merchant_id": "MER0177",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000271",
+      "merchant_id": "MER0206",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000086",
+      "merchant_id": "MER0021",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000039",
+      "merchant_id": "MER0009",
+      "scenario_id": "I",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_I",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000110",
+      "merchant_id": "MER0045",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000225",
+      "merchant_id": "MER0160",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000261",
+      "merchant_id": "MER0196",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000289",
+      "merchant_id": "MER0224",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000147",
+      "merchant_id": "MER0082",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000054",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000021",
+      "merchant_id": "MER0006",
+      "scenario_id": "F",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_F",
+      "expected_findings": [
+        "recurring_housing_payment"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000120",
+      "merchant_id": "MER0055",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000178",
+      "merchant_id": "MER0113",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000265",
+      "merchant_id": "MER0200",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000288",
+      "merchant_id": "MER0223",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000003",
+      "merchant_id": "MER0001",
+      "scenario_id": "A",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_A",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000112",
+      "merchant_id": "MER0047",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000216",
+      "merchant_id": "MER0151",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000027",
+      "merchant_id": "MER0007",
+      "scenario_id": "G",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_G",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000055",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000179",
+      "merchant_id": "MER0114",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000253",
+      "merchant_id": "MER0188",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000187",
+      "merchant_id": "MER0122",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000251",
+      "merchant_id": "MER0186",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000009",
+      "merchant_id": "MER0002",
+      "scenario_id": "B",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_B",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000123",
+      "merchant_id": "MER0058",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000201",
+      "merchant_id": "MER0136",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000279",
+      "merchant_id": "MER0214",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000291",
+      "merchant_id": "MER0226",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000088",
+      "merchant_id": "MER0023",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000211",
+      "merchant_id": "MER0146",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000056",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000128",
+      "merchant_id": "MER0063",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000235",
+      "merchant_id": "MER0170",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000015",
+      "merchant_id": "MER0003",
+      "scenario_id": "C",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_C",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000236",
+      "merchant_id": "MER0171",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000143",
+      "merchant_id": "MER0078",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000150",
+      "merchant_id": "MER0085",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000257",
+      "merchant_id": "MER0192",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000033",
+      "merchant_id": "MER0008",
+      "scenario_id": "H",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_H",
+      "expected_findings": [
+        "failed_payment"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000226",
+      "merchant_id": "MER0161",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000256",
+      "merchant_id": "MER0191",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000057",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000034",
+      "merchant_id": "MER0008",
+      "scenario_id": "H",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_H",
+      "expected_findings": [
+        "successful_retry"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000219",
+      "merchant_id": "MER0154",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000098",
+      "merchant_id": "MER0033",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000151",
+      "merchant_id": "MER0086",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000249",
+      "merchant_id": "MER0184",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000040",
+      "merchant_id": "MER0009",
+      "scenario_id": "I",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_I",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000118",
+      "merchant_id": "MER0053",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000117",
+      "merchant_id": "MER0052",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000254",
+      "merchant_id": "MER0189",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000058",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000113",
+      "merchant_id": "MER0048",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000230",
+      "merchant_id": "MER0165",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000164",
+      "merchant_id": "MER0099",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000174",
+      "merchant_id": "MER0109",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000299",
+      "merchant_id": "MER0234",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000165",
+      "merchant_id": "MER0100",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000022",
+      "merchant_id": "MER0006",
+      "scenario_id": "F",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_F",
+      "expected_findings": [
+        "recurring_housing_payment"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000083",
+      "merchant_id": "MER0018",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000228",
+      "merchant_id": "MER0163",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000084",
+      "merchant_id": "MER0019",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000285",
+      "merchant_id": "MER0220",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000059",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000177",
+      "merchant_id": "MER0112",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000240",
+      "merchant_id": "MER0175",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000246",
+      "merchant_id": "MER0181",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000004",
+      "merchant_id": "MER0001",
+      "scenario_id": "A",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_A",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000163",
+      "merchant_id": "MER0098",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000159",
+      "merchant_id": "MER0094",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000175",
+      "merchant_id": "MER0110",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000028",
+      "merchant_id": "MER0007",
+      "scenario_id": "G",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_G",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000103",
+      "merchant_id": "MER0038",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000148",
+      "merchant_id": "MER0083",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000282",
+      "merchant_id": "MER0217",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000074",
+      "merchant_id": "MER0010",
+      "scenario_id": "J",
+      "subscription_status": "unconfirmed",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "purchase_with_refund"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000102",
+      "merchant_id": "MER0037",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000127",
+      "merchant_id": "MER0062",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000204",
+      "merchant_id": "MER0139",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000206",
+      "merchant_id": "MER0141",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000124",
+      "merchant_id": "MER0059",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000010",
+      "merchant_id": "MER0002",
+      "scenario_id": "B",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_B",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000281",
+      "merchant_id": "MER0216",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000060",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000144",
+      "merchant_id": "MER0079",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000241",
+      "merchant_id": "MER0176",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000298",
+      "merchant_id": "MER0233",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000075",
+      "merchant_id": "MER0010",
+      "scenario_id": "J",
+      "subscription_status": "unconfirmed",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "refund"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000081",
+      "merchant_id": "MER0016",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000181",
+      "merchant_id": "MER0116",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000258",
+      "merchant_id": "MER0193",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000287",
+      "merchant_id": "MER0222",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000016",
+      "merchant_id": "MER0003",
+      "scenario_id": "C",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_C",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000131",
+      "merchant_id": "MER0066",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000139",
+      "merchant_id": "MER0074",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000264",
+      "merchant_id": "MER0199",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000284",
+      "merchant_id": "MER0219",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000061",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000290",
+      "merchant_id": "MER0225",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000035",
+      "merchant_id": "MER0008",
+      "scenario_id": "H",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_H",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000133",
+      "merchant_id": "MER0068",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000293",
+      "merchant_id": "MER0228",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000101",
+      "merchant_id": "MER0036",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000197",
+      "merchant_id": "MER0132",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000210",
+      "merchant_id": "MER0145",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000231",
+      "merchant_id": "MER0166",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000138",
+      "merchant_id": "MER0073",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000217",
+      "merchant_id": "MER0152",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000140",
+      "merchant_id": "MER0075",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000167",
+      "merchant_id": "MER0102",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000193",
+      "merchant_id": "MER0128",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000041",
+      "merchant_id": "MER0009",
+      "scenario_id": "I",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_I",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000062",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000158",
+      "merchant_id": "MER0093",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000176",
+      "merchant_id": "MER0111",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000121",
+      "merchant_id": "MER0056",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000136",
+      "merchant_id": "MER0071",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000259",
+      "merchant_id": "MER0194",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000170",
+      "merchant_id": "MER0105",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000192",
+      "merchant_id": "MER0127",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000186",
+      "merchant_id": "MER0121",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000023",
+      "merchant_id": "MER0006",
+      "scenario_id": "F",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_F",
+      "expected_findings": [
+        "recurring_housing_payment"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000274",
+      "merchant_id": "MER0209",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000063",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000154",
+      "merchant_id": "MER0089",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000275",
+      "merchant_id": "MER0210",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000294",
+      "merchant_id": "MER0229",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000005",
+      "merchant_id": "MER0001",
+      "scenario_id": "A",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_A",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000296",
+      "merchant_id": "MER0231",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000029",
+      "merchant_id": "MER0007",
+      "scenario_id": "G",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_G",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000145",
+      "merchant_id": "MER0080",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000212",
+      "merchant_id": "MER0147",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000286",
+      "merchant_id": "MER0221",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000085",
+      "merchant_id": "MER0020",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000106",
+      "merchant_id": "MER0041",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000156",
+      "merchant_id": "MER0091",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000207",
+      "merchant_id": "MER0142",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000064",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000134",
+      "merchant_id": "MER0069",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000183",
+      "merchant_id": "MER0118",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000300",
+      "merchant_id": "MER0235",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000011",
+      "merchant_id": "MER0002",
+      "scenario_id": "B",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_B",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000080",
+      "merchant_id": "MER0015",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000090",
+      "merchant_id": "MER0025",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000278",
+      "merchant_id": "MER0213",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000141",
+      "merchant_id": "MER0076",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000209",
+      "merchant_id": "MER0144",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000268",
+      "merchant_id": "MER0203",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000017",
+      "merchant_id": "MER0003",
+      "scenario_id": "C",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_C",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000262",
+      "merchant_id": "MER0197",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000065",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000114",
+      "merchant_id": "MER0049",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000272",
+      "merchant_id": "MER0207",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000105",
+      "merchant_id": "MER0040",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000224",
+      "merchant_id": "MER0159",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000245",
+      "merchant_id": "MER0180",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000036",
+      "merchant_id": "MER0008",
+      "scenario_id": "H",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_H",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000180",
+      "merchant_id": "MER0115",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000208",
+      "merchant_id": "MER0143",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000066",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000149",
+      "merchant_id": "MER0084",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000157",
+      "merchant_id": "MER0092",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000042",
+      "merchant_id": "MER0009",
+      "scenario_id": "I",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_I",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": [
+        {
+          "finding_id": "DUP_I_202605",
+          "finding_type": "possible_duplicate_charge",
+          "status": "requires_user_review",
+          "transaction_ids": [
+            "TXN000042",
+            "TXN000043"
+          ],
+          "confirmed_error": false
+        }
+      ]
+    },
+    {
+      "transaction_id": "TXN000043",
+      "merchant_id": "MER0009",
+      "scenario_id": "I",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_I",
+      "expected_findings": [
+        "possible_duplicate_charge"
+      ],
+      "review_candidates": [
+        {
+          "finding_id": "DUP_I_202605",
+          "finding_type": "possible_duplicate_charge",
+          "status": "requires_user_review",
+          "transaction_ids": [
+            "TXN000042",
+            "TXN000043"
+          ],
+          "confirmed_error": false
+        }
+      ]
+    },
+    {
+      "transaction_id": "TXN000263",
+      "merchant_id": "MER0198",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000280",
+      "merchant_id": "MER0215",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000152",
+      "merchant_id": "MER0087",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000067",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000100",
+      "merchant_id": "MER0035",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000024",
+      "merchant_id": "MER0006",
+      "scenario_id": "F",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_F",
+      "expected_findings": [
+        "recurring_housing_payment"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000119",
+      "merchant_id": "MER0054",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000205",
+      "merchant_id": "MER0140",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000292",
+      "merchant_id": "MER0227",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000108",
+      "merchant_id": "MER0043",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000227",
+      "merchant_id": "MER0162",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000006",
+      "merchant_id": "MER0001",
+      "scenario_id": "A",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_A",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000116",
+      "merchant_id": "MER0051",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000190",
+      "merchant_id": "MER0125",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000068",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000030",
+      "merchant_id": "MER0007",
+      "scenario_id": "G",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_G",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000243",
+      "merchant_id": "MER0178",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000283",
+      "merchant_id": "MER0218",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000125",
+      "merchant_id": "MER0060",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000172",
+      "merchant_id": "MER0107",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000012",
+      "merchant_id": "MER0002",
+      "scenario_id": "B",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_B",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000196",
+      "merchant_id": "MER0131",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000267",
+      "merchant_id": "MER0202",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000203",
+      "merchant_id": "MER0138",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000295",
+      "merchant_id": "MER0230",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000069",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000162",
+      "merchant_id": "MER0097",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000218",
+      "merchant_id": "MER0153",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000276",
+      "merchant_id": "MER0211",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000018",
+      "merchant_id": "MER0003",
+      "scenario_id": "C",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_C",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000132",
+      "merchant_id": "MER0067",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000099",
+      "merchant_id": "MER0034",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000135",
+      "merchant_id": "MER0070",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000104",
+      "merchant_id": "MER0039",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000076",
+      "merchant_id": "MER0011",
+      "scenario_id": "K",
+      "subscription_status": "unknown",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "insufficient_history"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000194",
+      "merchant_id": "MER0129",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000037",
+      "merchant_id": "MER0008",
+      "scenario_id": "H",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_H",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000070",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000173",
+      "merchant_id": "MER0108",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000109",
+      "merchant_id": "MER0044",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000199",
+      "merchant_id": "MER0134",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000214",
+      "merchant_id": "MER0149",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000237",
+      "merchant_id": "MER0172",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000044",
+      "merchant_id": "MER0009",
+      "scenario_id": "I",
+      "subscription_status": "subscription",
+      "recurring_group_id": "RG_I",
+      "expected_findings": [
+        "recurring_subscription"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000097",
+      "merchant_id": "MER0032",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000071",
+      "merchant_id": "MER0005",
+      "scenario_id": "E",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": "RG_E",
+      "expected_findings": [
+        "regular_grocery_spending"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000168",
+      "merchant_id": "MER0103",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000234",
+      "merchant_id": "MER0169",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000244",
+      "merchant_id": "MER0179",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000092",
+      "merchant_id": "MER0027",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000189",
+      "merchant_id": "MER0124",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000095",
+      "merchant_id": "MER0030",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000248",
+      "merchant_id": "MER0183",
+      "scenario_id": "BACKGROUND",
+      "subscription_status": "nonsubscription",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "one_time_background_purchase"
+      ],
+      "review_candidates": []
+    },
+    {
+      "transaction_id": "TXN000077",
+      "merchant_id": "MER0012",
+      "scenario_id": "L",
+      "subscription_status": "unknown",
+      "recurring_group_id": null,
+      "expected_findings": [
+        "excluded_from_posted_totals"
+      ],
+      "review_candidates": []
+    }
+  ],
+  "recurring_groups": [
+    {
+      "recurring_group_id": "RG_A",
+      "merchant_id": "MER0001",
+      "recurrence_type": "monthly",
+      "scheduled_day": 5,
+      "subscription_status": "subscription",
+      "successful_payment_transaction_ids": [
+        "TXN000001",
+        "TXN000002",
+        "TXN000003",
+        "TXN000004",
+        "TXN000005",
+        "TXN000006"
+      ],
+      "related_transaction_ids": [],
+      "expected_successful_billing_cycles": 6,
+      "amount_pattern": "fixed",
+      "expected_finding": "recurring_subscription"
+    },
+    {
+      "recurring_group_id": "RG_B",
+      "merchant_id": "MER0002",
+      "recurrence_type": "monthly",
+      "scheduled_day": 10,
+      "subscription_status": "subscription",
+      "successful_payment_transaction_ids": [
+        "TXN000007",
+        "TXN000008",
+        "TXN000009",
+        "TXN000010",
+        "TXN000011",
+        "TXN000012"
+      ],
+      "related_transaction_ids": [],
+      "expected_successful_billing_cycles": 6,
+      "amount_pattern": "fixed",
+      "expected_finding": "recurring_subscription"
+    },
+    {
+      "recurring_group_id": "RG_C",
+      "merchant_id": "MER0003",
+      "recurrence_type": "monthly",
+      "scheduled_day": 15,
+      "subscription_status": "subscription",
+      "successful_payment_transaction_ids": [
+        "TXN000013",
+        "TXN000014",
+        "TXN000015",
+        "TXN000016",
+        "TXN000017",
+        "TXN000018"
+      ],
+      "related_transaction_ids": [],
+      "expected_successful_billing_cycles": 6,
+      "amount_pattern": "sustained_step_increase",
+      "expected_finding": "recurring_subscription"
+    },
+    {
+      "recurring_group_id": "RG_F",
+      "merchant_id": "MER0006",
+      "recurrence_type": "monthly",
+      "scheduled_day": 1,
+      "subscription_status": "nonsubscription",
+      "successful_payment_transaction_ids": [
+        "TXN000019",
+        "TXN000020",
+        "TXN000021",
+        "TXN000022",
+        "TXN000023",
+        "TXN000024"
+      ],
+      "related_transaction_ids": [],
+      "expected_successful_billing_cycles": 6,
+      "amount_pattern": "fixed",
+      "expected_finding": "recurring_housing_payment"
+    },
+    {
+      "recurring_group_id": "RG_G",
+      "merchant_id": "MER0007",
+      "recurrence_type": "monthly",
+      "scheduled_day": 7,
+      "subscription_status": "subscription",
+      "successful_payment_transaction_ids": [
+        "TXN000025",
+        "TXN000026",
+        "TXN000027",
+        "TXN000028",
+        "TXN000029",
+        "TXN000030"
+      ],
+      "related_transaction_ids": [],
+      "expected_successful_billing_cycles": 6,
+      "amount_pattern": "fixed",
+      "expected_finding": "recurring_subscription"
+    },
+    {
+      "recurring_group_id": "RG_H",
+      "merchant_id": "MER0008",
+      "recurrence_type": "monthly",
+      "scheduled_day": 20,
+      "subscription_status": "subscription",
+      "successful_payment_transaction_ids": [
+        "TXN000031",
+        "TXN000032",
+        "TXN000034",
+        "TXN000035",
+        "TXN000036",
+        "TXN000037"
+      ],
+      "related_transaction_ids": [
+        "TXN000033"
+      ],
+      "expected_successful_billing_cycles": 6,
+      "amount_pattern": "fixed",
+      "expected_finding": "recurring_subscription"
+    },
+    {
+      "recurring_group_id": "RG_I",
+      "merchant_id": "MER0009",
+      "recurrence_type": "monthly",
+      "scheduled_day": 25,
+      "subscription_status": "subscription",
+      "successful_payment_transaction_ids": [
+        "TXN000038",
+        "TXN000039",
+        "TXN000040",
+        "TXN000041",
+        "TXN000042",
+        "TXN000044"
+      ],
+      "related_transaction_ids": [
+        "TXN000043"
+      ],
+      "expected_successful_billing_cycles": 6,
+      "amount_pattern": "fixed",
+      "expected_finding": "recurring_subscription"
+    },
+    {
+      "recurring_group_id": "RG_E",
+      "merchant_id": "MER0005",
+      "recurrence_type": "weekly",
+      "scheduled_weekday": "Saturday",
+      "subscription_status": "nonsubscription",
+      "successful_payment_transaction_ids": [
+        "TXN000046",
+        "TXN000047",
+        "TXN000048",
+        "TXN000049",
+        "TXN000050",
+        "TXN000051",
+        "TXN000052",
+        "TXN000053",
+        "TXN000054",
+        "TXN000055",
+        "TXN000056",
+        "TXN000057",
+        "TXN000058",
+        "TXN000059",
+        "TXN000060",
+        "TXN000061",
+        "TXN000062",
+        "TXN000063",
+        "TXN000064",
+        "TXN000065",
+        "TXN000066",
+        "TXN000067",
+        "TXN000068",
+        "TXN000069",
+        "TXN000070",
+        "TXN000071"
+      ],
+      "related_transaction_ids": [],
+      "expected_successful_billing_cycles": 26,
+      "amount_pattern": "variable",
+      "amount_range_paise": [
+        85000,
+        145000
+      ],
+      "expected_finding": "regular_grocery_spending"
+    }
+  ],
+  "price_change_events": [
+    {
+      "event_id": "PRICE_C_202604",
+      "recurring_group_id": "RG_C",
+      "merchant_id": "MER0003",
+      "previous_amount_paise": 14900,
+      "new_amount_paise": 17900,
+      "increase_amount_paise": 3000,
+      "increase_percentage": "20.13",
+      "percentage_formula": "30 / 149 * 100",
+      "first_higher_charge_date": "2026-04-15",
+      "first_higher_transaction_id": "TXN000016",
+      "baseline_transaction_ids": [
+        "TXN000013",
+        "TXN000014",
+        "TXN000015"
+      ],
+      "higher_transaction_ids": [
+        "TXN000016",
+        "TXN000017",
+        "TXN000018"
+      ],
+      "finding_status": "sustained_observed_increase",
+      "cause": "unknown"
+    }
+  ],
+  "possible_service_overlaps": [
+    {
+      "overlap_id": "OVERLAP_AG",
+      "merchant_ids": [
+        "MER0001",
+        "MER0007"
+      ],
+      "recurring_group_ids": [
+        "RG_A",
+        "RG_G"
+      ],
+      "service_category": "video_streaming",
+      "status": "requires_user_review",
+      "proven_waste": false,
+      "combined_monthly_posted_charges_paise": 64800,
+      "combined_monthly_posted_charges_inr": "648.00",
+      "months": [
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06"
+      ]
+    }
+  ],
+  "retry_relationships": [
+    {
+      "relationship_id": "RETRY_H_202603",
+      "merchant_id": "MER0008",
+      "failed_transaction_id": "TXN000033",
+      "retry_transaction_id": "TXN000034",
+      "expected_successful_payment_count": 1,
+      "posted_spending_paise": 12900
+    }
+  ],
+  "refund_relationships": [
+    {
+      "relationship_id": "REFUND_J_02",
+      "merchant_id": "MER0010",
+      "original_transaction_id": "TXN000072",
+      "refund_transaction_id": "TXN000073",
+      "refund_type": "full",
+      "refund_amount_paise": 79900,
+      "expected_net_amount_paise": 0,
+      "expected_net_amount_inr": "0.00"
+    },
+    {
+      "relationship_id": "REFUND_J_04",
+      "merchant_id": "MER0010",
+      "original_transaction_id": "TXN000074",
+      "refund_transaction_id": "TXN000075",
+      "refund_type": "partial",
+      "refund_amount_paise": 30000,
+      "expected_net_amount_paise": 49900,
+      "expected_net_amount_inr": "499.00"
+    }
+  ],
+  "expected_posted_spending_totals": {
+    "currency": "INR",
+    "overall": {
+      "gross_posted_debits": {
+        "amount_paise": 49790711,
+        "amount_inr": "497907.11"
+      },
+      "gross_posted_credits": {
+        "amount_paise": 109900,
+        "amount_inr": "1099.00"
+      },
+      "net_posted_outflow": {
+        "amount_paise": 49680811,
+        "amount_inr": "496808.11"
+      }
+    },
+    "monthly": [
+      {
+        "month": "2026-01",
+        "gross_posted_debits": {
+          "amount_paise": 8721082,
+          "amount_inr": "87210.82"
+        },
+        "gross_posted_credits": {
+          "amount_paise": 0,
+          "amount_inr": "0.00"
+        },
+        "net_posted_outflow": {
+          "amount_paise": 8721082,
+          "amount_inr": "87210.82"
+        }
+      },
+      {
+        "month": "2026-02",
+        "gross_posted_debits": {
+          "amount_paise": 6667008,
+          "amount_inr": "66670.08"
+        },
+        "gross_posted_credits": {
+          "amount_paise": 79900,
+          "amount_inr": "799.00"
+        },
+        "net_posted_outflow": {
+          "amount_paise": 6587108,
+          "amount_inr": "65871.08"
+        }
+      },
+      {
+        "month": "2026-03",
+        "gross_posted_debits": {
+          "amount_paise": 7548077,
+          "amount_inr": "75480.77"
+        },
+        "gross_posted_credits": {
+          "amount_paise": 0,
+          "amount_inr": "0.00"
+        },
+        "net_posted_outflow": {
+          "amount_paise": 7548077,
+          "amount_inr": "75480.77"
+        }
+      },
+      {
+        "month": "2026-04",
+        "gross_posted_debits": {
+          "amount_paise": 10972212,
+          "amount_inr": "109722.12"
+        },
+        "gross_posted_credits": {
+          "amount_paise": 30000,
+          "amount_inr": "300.00"
+        },
+        "net_posted_outflow": {
+          "amount_paise": 10942212,
+          "amount_inr": "109422.12"
+        }
+      },
+      {
+        "month": "2026-05",
+        "gross_posted_debits": {
+          "amount_paise": 8313949,
+          "amount_inr": "83139.49"
+        },
+        "gross_posted_credits": {
+          "amount_paise": 0,
+          "amount_inr": "0.00"
+        },
+        "net_posted_outflow": {
+          "amount_paise": 8313949,
+          "amount_inr": "83139.49"
+        }
+      },
+      {
+        "month": "2026-06",
+        "gross_posted_debits": {
+          "amount_paise": 7568383,
+          "amount_inr": "75683.83"
+        },
+        "gross_posted_credits": {
+          "amount_paise": 0,
+          "amount_inr": "0.00"
+        },
+        "net_posted_outflow": {
+          "amount_paise": 7568383,
+          "amount_inr": "75683.83"
+        }
+      }
+    ],
+    "subscription_only": {
+      "currency": "INR",
+      "overall": {
+        "gross_posted_debits": {
+          "amount_paise": 1033300,
+          "amount_inr": "10333.00"
+        },
+        "gross_posted_credits": {
+          "amount_paise": 0,
+          "amount_inr": "0.00"
+        },
+        "net_posted_outflow": {
+          "amount_paise": 1033300,
+          "amount_inr": "10333.00"
+        }
+      },
+      "monthly": [
+        {
+          "month": "2026-01",
+          "gross_posted_debits": {
+            "amount_paise": 162400,
+            "amount_inr": "1624.00"
+          },
+          "gross_posted_credits": {
+            "amount_paise": 0,
+            "amount_inr": "0.00"
+          },
+          "net_posted_outflow": {
+            "amount_paise": 162400,
+            "amount_inr": "1624.00"
+          }
+        },
+        {
+          "month": "2026-02",
+          "gross_posted_debits": {
+            "amount_paise": 162400,
+            "amount_inr": "1624.00"
+          },
+          "gross_posted_credits": {
+            "amount_paise": 0,
+            "amount_inr": "0.00"
+          },
+          "net_posted_outflow": {
+            "amount_paise": 162400,
+            "amount_inr": "1624.00"
+          }
+        },
+        {
+          "month": "2026-03",
+          "gross_posted_debits": {
+            "amount_paise": 162400,
+            "amount_inr": "1624.00"
+          },
+          "gross_posted_credits": {
+            "amount_paise": 0,
+            "amount_inr": "0.00"
+          },
+          "net_posted_outflow": {
+            "amount_paise": 162400,
+            "amount_inr": "1624.00"
+          }
+        },
+        {
+          "month": "2026-04",
+          "gross_posted_debits": {
+            "amount_paise": 165400,
+            "amount_inr": "1654.00"
+          },
+          "gross_posted_credits": {
+            "amount_paise": 0,
+            "amount_inr": "0.00"
+          },
+          "net_posted_outflow": {
+            "amount_paise": 165400,
+            "amount_inr": "1654.00"
+          }
+        },
+        {
+          "month": "2026-05",
+          "gross_posted_debits": {
+            "amount_paise": 215300,
+            "amount_inr": "2153.00"
+          },
+          "gross_posted_credits": {
+            "amount_paise": 0,
+            "amount_inr": "0.00"
+          },
+          "net_posted_outflow": {
+            "amount_paise": 215300,
+            "amount_inr": "2153.00"
+          }
+        },
+        {
+          "month": "2026-06",
+          "gross_posted_debits": {
+            "amount_paise": 165400,
+            "amount_inr": "1654.00"
+          },
+          "gross_posted_credits": {
+            "amount_paise": 0,
+            "amount_inr": "0.00"
+          },
+          "net_posted_outflow": {
+            "amount_paise": 165400,
+            "amount_inr": "1654.00"
+          }
+        }
+      ]
+    }
+  }
+}
