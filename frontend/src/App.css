@@ -1,12 +1,50 @@
+
+/* =========================
+   Global
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  font-family: Arial, sans-serif;
+  color: #111827;
+  background: #f9fafb;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img,
+table {
+  max-width: 100%;
+}
+
 /* =========================
    Navbar
 ========================= */
 
 .navbar {
-  height: 70px;
-  padding: 0 40px;
+  min-height: 70px;
+  padding: 12px 40px;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
   background: white;
   border-bottom: 1px solid #e5e7eb;
 }
@@ -15,12 +53,16 @@
   font-size: 22px;
   font-weight: 700;
   color: #111827;
+  white-space: nowrap;
 }
 
 .nav-links {
   display: flex;
-  gap: 32px;
-  margin-left: 50px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-left: auto;
 }
 
 .nav-links a {
@@ -49,17 +91,16 @@
   background: #374151;
 }
 
-
 /* =========================
    Main
 ========================= */
 
 main {
+  width: 100%;
   max-width: 1100px;
   margin: 0 auto;
   padding: 0 24px 60px;
 }
-
 
 /* =========================
    Hero
@@ -120,23 +161,19 @@ main {
   color: #9ca3af;
 }
 
-
-/* =========================
-   Stats
-========================= */
-
 /* =========================
    Stats
 ========================= */
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
   margin-bottom: 60px;
 }
 
 .stat-card {
+  min-width: 0;
   background: white;
   padding: 28px;
   border: 1px solid #e5e7eb;
@@ -161,6 +198,7 @@ main {
   margin: 0 0 8px;
   font-size: 30px;
   color: #111827;
+  overflow-wrap: anywhere;
 }
 
 .stat-description {
@@ -174,11 +212,7 @@ main {
 }
 
 /* =========================
-   Spending leaks
-========================= */
-
-/* =========================
-   Spending leaks
+   Spending Leaks
 ========================= */
 
 .leaks {
@@ -189,6 +223,7 @@ main {
   display: flex;
   justify-content: space-between;
   align-items: end;
+  gap: 12px;
   margin-bottom: 20px;
 }
 
@@ -224,11 +259,13 @@ main {
 
 .subscription-info {
   flex: 1;
+  min-width: 0;
 }
 
 .subscription-title {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 6px;
 }
@@ -256,6 +293,7 @@ main {
 .subscription-action {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 18px;
 }
 
@@ -279,18 +317,138 @@ main {
   background: #f3f4f6;
 }
 
+/* =========================
+   Sample Download
+========================= */
+
+.sample-download {
+  display: inline-block;
+  margin: 14px 0 0 12px;
+  padding: 12px 22px;
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.sample-download:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+/* =========================
+   Authentication
+========================= */
+
+.auth-page {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 16px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 32px;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+}
+
+.auth-card button {
+  padding: 13px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+}
+
+/* =========================
+   Logout
+========================= */
+
+.logout-button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #dc2626;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.logout-button:hover {
+  background: #b91c1c;
+}
+
+/* =========================
+   Tablet
+========================= */
+
+@media (max-width: 900px) {
+  .navbar {
+    padding: 14px 20px;
+  }
+
+  .nav-links {
+    gap: 14px;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero h1 {
+    font-size: 48px;
+  }
+}
 
 /* =========================
    Mobile
 ========================= */
 
-@media (max-width: 700px) {
+@media (max-width: 600px) {
   .navbar {
-    padding: 0 20px;
+    padding: 16px;
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .nav-links {
-    display: none;
+    width: 100%;
+    margin: 0;
+    justify-content: flex-start;
+    gap: 12px 18px;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+
+  .logout-button {
+    padding: 7px 12px;
+    font-size: 12px;
   }
 
   main {
@@ -298,18 +456,77 @@ main {
   }
 
   .hero {
-    padding: 60px 10px 50px;
+    padding: 55px 8px 45px;
   }
 
   .hero h1 {
-    font-size: 42px;
+    font-size: clamp(32px, 9vw, 42px);
+    letter-spacing: -1px;
   }
 
   .hero-description {
-    font-size: 17px;
+    font-size: 16px;
   }
 
   .stats {
     grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  .stat-card {
+    padding: 22px;
+  }
+
+  .stat-card h2 {
+    font-size: 26px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .subscription {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .subscription-action {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .sample-download {
+    margin-left: 0;
+  }
+
+  .auth-card {
+    padding: 24px 18px;
+  }
+}
+
+/* =========================
+   Small Phones
+========================= */
+
+@media (max-width: 380px) {
+  .nav-links {
+    gap: 10px 14px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .subscription-action {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }

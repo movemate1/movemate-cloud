@@ -1,5 +1,34 @@
+# Dependencies
 node_modules/
+
+# Environment secrets
 .env
+.env.*
+!.env.example
+
+# Python cache
 __pycache__/
+
+# Build files
 target/
+dist/
+frontend/dist/
+
+# IDE settings
 .idea/
+
+# Uploaded bank statements
+backend/uploads/
+uploads/
+
+# Local test CSV files
+/invalid-transactions.csv
+/sample-transactions.csv
+/backend/test-categorization.csv
+
+# Logs
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db

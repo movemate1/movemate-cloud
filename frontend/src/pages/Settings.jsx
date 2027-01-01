@@ -1,3 +1,4 @@
+
 function Settings() {
   return (
     <>
@@ -7,7 +8,29 @@ function Settings() {
       </header>
 
       <main>
-        <p>Your settings will appear here.</p>
+        <section>
+          <h2>Application</h2>
+          <p>Application name: SpendWise</p>
+          <p>Purpose: Subscription and spending analysis</p>
+          <p>Currency: INR (₹)</p>
+        </section>
+
+        <section>
+          <h2>Data and Privacy</h2>
+          <p>
+            SpendWise processes uploaded CSV bank statements to identify
+            recurring payments and spending patterns.
+          </p>
+          <p>
+            Your project currently uses a local PostgreSQL database.
+          </p>
+        </section>
+
+        <section>
+          <h2>About</h2>
+          <p>SpendWise — Subscription & Spending Leak Detector.</p>
+          <p>Project version: 1.0</p>
+        </section>
       </main>
 
       <footer>
