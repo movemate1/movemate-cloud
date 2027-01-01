@@ -1,5 +1,106 @@
 
+import { useEffect, useState } from "react";
+
 function Home() {
+  const [stats, setStats] = useState({
+    monthlySpend: 0,
+    annualSpend: 0,
+    subscriptionCount: 0,
+    reviewCount: 0
+  });
+
+  const [loading, setLoading] = useState(true);
+  const [uploading, setUploading] = useState(false);
+
+  const getAuthHeaders = () => ({
+    Authorization: `Bearer ${localStorage.getItem("token")}`
+  });
+
+  const fetchDashboard = async () => {
+    try {
+      const response = await fetch(
+        "http://localhost:5000/api/dashboard",
+        { headers: getAuthHeaders() }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Dashboard request failed");
+      }
+
+      setStats(data);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchDashboard();
+  }, []);
+
+  const formatCurrency = (amount) =>
+    `₹${Number(amount).toLocaleString("en-IN")}`;
+
+  const handleUpload = async (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    if (!file.name.toLowerCase().endsWith(".csv")) {
+      alert("Please select a CSV file.");
+      event.target.value = "";
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("statement", file);
+
+    setUploading(true);
+
+    try {
+      const uploadResponse = await fetch(
+        "http://localhost:5000/api/upload",
+        {
+          method: "POST",
+          headers: getAuthHeaders(),
+          body: formData
+        }
+      );
+
+      const uploadData = await uploadResponse.json();
+
+      if (!uploadResponse.ok) {
+        throw new Error(uploadData.message || "Upload failed");
+      }
+
+      const detectionResponse = await fetch(
+        "http://localhost:5000/api/detect-subscriptions",
+        { headers: getAuthHeaders() }
+      );
+
+      const detectionData = await detectionResponse.json();
+
+      if (!detectionResponse.ok) {
+        throw new Error(
+          detectionData.message || "Subscription detection failed"
+        );
+      }
+
+      alert(
+        `Upload successful!\n${uploadData.transactionsSaved} transactions saved.\n${detectionData.count} subscriptions detected.`
+      );
+
+      await fetchDashboard();
+    } catch (error) {
+      alert(error.message);
+    } finally {
+      setUploading(false);
+      event.target.value = "";
+    }
+  };
+
   return (
     <main>
       <section className="hero">
@@ -17,9 +118,31 @@ function Home() {
             hiding in your bank statement.
           </p>
 
-          <button className="hero-button">
-            Upload Statement
+          <input
+            type="file"
+            accept=".csv"
+            id="csv-upload"
+            style={{ display: "none" }}
+            onChange={handleUpload}
+          />
+
+          <button
+            className="hero-button"
+            onClick={() =>
+              document.getElementById("csv-upload").click()
+            }
+            disabled={uploading}
+          >
+            {uploading ? "Processing..." : "Upload Statement"}
           </button>
+
+          <a
+            href="/sample-transactions.csv"
+            download="SpendWise-Sample-Transactions.csv"
+            className="sample-download"
+          >
+            Download Sample Data
+          </a>
 
           <p className="hero-note">
             Supports CSV statements • Your data stays private
@@ -28,33 +151,34 @@ function Home() {
       </section>
 
       <section className="stats">
-  <div className="stat-card">
-    <p className="stat-label">MONTHLY RECURRING SPEND</p>
-    <h2>₹2,438</h2>
-    <p className="stat-description">Across detected subscriptions</p>
-  </div>
+        <div className="stat-card">
+          <h3>Monthly Subscription Spend</h3>
+          <p>
+            {loading ? "Loading..." : formatCurrency(stats.monthlySpend)}
+          </p>
+        </div>
 
-  <div className="stat-card">
-    <p className="stat-label">ANNUAL RECURRING SPEND</p>
-    <h2>₹29,256</h2>
-    <p className="stat-description">Estimated yearly subscription cost</p>
-  </div>
+        <div className="stat-card">
+          <h3>Annual Subscription Projection</h3>
+          <p>
+            {loading ? "Loading..." : formatCurrency(stats.annualSpend)}
+          </p>
+        </div>
 
-  <div className="stat-card">
-    <p className="stat-label">SUBSCRIPTIONS DETECTED</p>
-    <h2>11</h2>
-    <p className="stat-description">Recurring payments found</p>
-  </div>
+        <div className="stat-card">
+          <h3>Detected Subscriptions</h3>
+          <p>
+            {loading ? "Loading..." : stats.subscriptionCount}
+          </p>
+        </div>
 
-  <div className="stat-card savings-card">
-    <p className="stat-label">POTENTIAL MONTHLY SAVINGS</p>
-    <h2>₹1,449</h2>
-    <p className="stat-description">
-      From subscriptions worth reviewing
-    </p>
-  </div>
-</section>
-
+        <div className="stat-card">
+          <h3>Needs Review</h3>
+          <p>
+            {loading ? "Loading..." : stats.reviewCount}
+          </p>
+        </div>
+      </section>
     </main>
   );
 }
